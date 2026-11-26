@@ -1,0 +1,36 @@
+name: Build mod
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'produktoviyray-full.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          mkdir project
+          unzip -oq produktoviyray-full.zip -d project
+          cp -a project/. .
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: gradle --no-daemon build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: produktoviyray-forge-1.20.1
+          path: build/libs/*.jar
+          if-no-files-found: error
