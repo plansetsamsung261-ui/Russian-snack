@@ -14,7 +14,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract full project archive
+      - name: Extract project archive
         run: |
           test -f produktoviyray-full.zip
           mkdir -p project
@@ -27,8 +27,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up compatible Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
 
       - name: Build Forge mod
         run: gradle --no-daemon build
